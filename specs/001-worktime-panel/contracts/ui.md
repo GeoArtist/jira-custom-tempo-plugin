@@ -148,6 +148,7 @@ in view. Below 600 px the whole panel scrolls.
 | Chart tip, a whole month / year | `mm-yyyy` / `yyyy` | `11-2026`, `2026` |
 | Chart tip, a month or year cut by the period | `dd-mm-yyyy – dd-mm-yyyy` | `02-11-2026 – 30-11-2026` |
 | Chart label under a bar | `dd-mm`, `mm-yyyy`, `yyyy` | `06-11`, `11-2026`, `2026` |
+| Second line of a day's chart label | short weekday | `Pon.`, `Wt.`, `Śr.`, `Czw.`, `Pt.`, `Sob.`, `Niedz.` |
 | Chart axis | whole hours | `0h`, `4h`, `8h` |
 | Title while a newly selected period loads | the title of that period, `…` as the total | `Czwartek 05-11-2026 · …` |
 | Progress tip, line 1 | the title without the total | `Piątek 06-11-2026` |

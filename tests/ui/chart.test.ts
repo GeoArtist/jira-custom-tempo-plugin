@@ -69,16 +69,19 @@ describe('bar chart', () => {
     expect(colour(2)).toEqual(['', '', '']);
   });
 
-  it('names the days under the bars', () => {
+  it('names the days under the bars, with the weekday on a second line', () => {
     const { root } = build();
-    expect([...root.querySelectorAll('.wt-chart__label')].map((label) => label.textContent)).toEqual([
-      '02-11',
-      '03-11',
-      '04-11',
-      '05-11',
-      '06-11',
-      '07-11',
-      '08-11',
+    const lines = [...root.querySelectorAll('.wt-chart__label')].map((label) =>
+      [...label.children].map((line) => line.textContent),
+    );
+    expect(lines).toEqual([
+      ['02-11', 'Pon.'],
+      ['03-11', 'Wt.'],
+      ['04-11', 'Śr.'],
+      ['05-11', 'Czw.'],
+      ['06-11', 'Pt.'],
+      ['07-11', 'Sob.'],
+      ['08-11', 'Niedz.'],
     ]);
   });
 

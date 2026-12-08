@@ -86,3 +86,6 @@ export const pl = {
 
 /** Weekday names, Monday first (index 0 = Monday). */
 export const weekdays = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'] as const;
+
+/** Short weekday names under the bars of the chart, Monday first. */
+export const weekdaysShort = ['Pon.', 'Wt.', 'Śr.', 'Czw.', 'Pt.', 'Sob.', 'Niedz.'] as const;

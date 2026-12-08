@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { autoGranularity, buildChart, chartScale, zoomLevels, type ChartBucket } from '../../src/domain/chart';
-import { formatBucket, formatBucketLabel } from '../../src/domain/format';
+import { formatBucket, formatBucketLabel, formatBucketWeekday } from '../../src/domain/format';
 import { toInstant, type LocalDate } from '../../src/domain/local-date';
 import { contains, customPeriod, dayPeriod, presetPeriod, slicePeriod, type Period } from '../../src/domain/period';
 import { filterRows, type TicketRow } from '../../src/domain/worklog';
@@ -174,6 +174,12 @@ describe('the name of a bar', () => {
     expect(formatBucketLabel(bucket('day', day(2026, 11, 6), day(2026, 11, 6)))).toBe('06-11');
     expect(formatBucketLabel(bucket('month', day(2026, 3, 1), day(2026, 3, 31)))).toBe('03-2026');
     expect(formatBucketLabel(bucket('year', day(2026, 1, 1), day(2026, 12, 31)))).toBe('2026');
+  });
+
+  it('gives a day its short weekday and a month or year none', () => {
+    expect(formatBucketWeekday(bucket('day', day(2026, 11, 2), day(2026, 11, 2)))).toBe('Pon.');
+    expect(formatBucketWeekday(bucket('day', day(2026, 11, 8), day(2026, 11, 8)))).toBe('Niedz.');
+    expect(formatBucketWeekday(bucket('month', day(2026, 3, 1), day(2026, 3, 31)))).toBe('');
   });
 
   it('is complete in the tip, and a range for a month or year the period cuts short', () => {

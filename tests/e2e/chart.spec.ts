@@ -21,7 +21,7 @@ test('a week shows one bar per day in place of the progress bar', async ({ page 
   expect(seconds.reduce((sum, value) => sum + value, 0)).toBe(22 * 3600 + 40 * 60);
 
   // The days are named under the bars, the hours at the side.
-  await expect(page.locator('.wt-chart__label').first()).toHaveText('02-11');
+  await expect(page.locator('.wt-chart__label').first().locator('span')).toHaveText(['02-11', 'Pon.']);
   await expect(page.locator('.wt-chart__tick').first()).toHaveText('0h');
 
   // The bars do not touch, and a taller bar stands for more time.

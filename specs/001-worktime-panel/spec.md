@@ -44,6 +44,8 @@
 
 **Amendment 2026-11-15 (15)**: new colours of the progress bar, requested on 2026-11-15: up to the 8-hour norm the colour goes from red through yellow to green, and from 8 to 24 hours from green through shades of blue to violet, so a day short of the norm reads as a warning and overtime as a cool colour. The colour scale is now one continuous line without a jump at 8 hours; the totals, the launcher, the bars of the chart, and the total in the XLSX file follow it as before (User Story 2; FR-016, FR-017, FR-048).
 
+**Amendment 2026-12-08 (16)**: the labels under the bars of the chart, requested on 2026-12-08 with a screenshot of a week: the first date stands centred under its bar like the others, not at the left edge of the chart; and a day's label has a second line with the short weekday, "Pon.", "Wt.", "Śr.", "Czw.", "Pt.", "Sob.", "Niedz.". The first and the last label are kept inside the chart only when a label is wider than its bar (User Story 3; FR-076).
+
 ## Inspiration Images
 
 The two mock-ups supplied with the request are stored with this spec. They show the intended look
@@ -430,6 +432,10 @@ in settings, save, reopen Jira, and confirm it is still light and every element 
   time in hours, labelled in round hours up to the tallest bar. A bar is as tall as the time
   of its day, month, or year; an entry belongs to the day it starts on, as in the table. The
   bars MUST NOT touch. The panel keeps its size.
+  Each shown label stands centred under its bar; a day's label has a second line with the
+  short weekday ("Pon." to "Niedz."). Only a label wider than its bar is moved in at the
+  two ends of the chart, so it stays inside. (Until Amendment 16 the first and the last
+  label always stood at the edges, and a day had no weekday.)
 - **FR-077**: Without zoom, a bar stands for a day when the period has up to 31 days, for a
   calendar month when it is longer and touches up to 24 months, and for a calendar year
   beyond that. The first and the last month or year are cut to the period.
@@ -809,6 +815,8 @@ in settings, save, reopen Jira, and confirm it is still light and every element 
 - Zoom has buttons because a wheel alone would take the scrolling away from the page; the
   wheel zooms only with Ctrl, which is also what a pinch on a touchpad sends.
 - The labels under the bars are thinned out when the bars are narrow, so they do not overlap.
+- (Amendment 16) The weekday is the abbreviation the requester gave, with its full stop, on
+  its own line, because a wider single line would thin out the labels of a month of days.
 
 **Choices made for Amendment 10 (2026-11-13)**
 

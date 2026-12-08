@@ -1,5 +1,5 @@
 // Display formats (contracts/ui.md, "Formats").
-import { pl, weekdays } from '../i18n/pl';
+import { pl, weekdays, weekdaysShort } from '../i18n/pl';
 import type { ChartBucket } from './chart';
 import { daysInMonth, fromInstant, weekday, type LocalDate } from './local-date';
 import { isSingleDay, isWholeDays, type Period } from './period';
@@ -93,6 +93,11 @@ function formatMonth(date: LocalDate): string {
 export function formatBucketLabel(bucket: ChartBucket): string {
   if (bucket.granularity === 'day') return formatDayMonth(bucket.from);
   return bucket.granularity === 'month' ? formatMonth(bucket.from) : String(bucket.from.year);
+}
+
+/** The short weekday under a day's bar, `Pon.`; empty for a month or a year. */
+export function formatBucketWeekday(bucket: ChartBucket): string {
+  return bucket.granularity === 'day' ? (weekdaysShort[weekday(bucket.from) - 1] ?? '') : '';
 }
 
 /**

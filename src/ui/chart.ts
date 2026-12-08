@@ -8,7 +8,7 @@ import {
   type ChartBucket,
   type Granularity,
 } from '../domain/chart';
-import { formatBucket, formatBucketLabel, formatDuration } from '../domain/format';
+import { formatBucket, formatBucketLabel, formatBucketWeekday, formatDuration } from '../domain/format';
 import { NORM_SECONDS } from '../domain/summary';
 import { slicePeriod, type Period } from '../domain/period';
 import type { TicketRow } from '../domain/worklog';
@@ -112,7 +112,10 @@ export function createChart(options: ChartOptions = {}): Chart {
   function label(): void {
     const granularity = levels[level] ?? 'day';
     const width = plot.getBoundingClientRect().width || view.clientWidth || DEFAULT_VIEW_WIDTH;
-    const step = Math.max(1, Math.ceil(LABEL_WIDTH[granularity] / (width / Math.max(columns.length, 1))));
+    const columnWidth = width / Math.max(columns.length, 1);
+    const step = Math.max(1, Math.ceil(LABEL_WIDTH[granularity] / columnWidth));
+    // A label wider than its column is pinned to the edge at both ends of the chart.
+    plot.classList.toggle('wt-chart__plot--tight', columnWidth < LABEL_WIDTH[granularity]);
     columns.forEach((column, index) => {
       const text = column.querySelector<HTMLElement>('.wt-chart__label');
       if (text) text.hidden = index % step !== 0;
@@ -157,7 +160,10 @@ export function createChart(options: ChartOptions = {}): Chart {
       }
       const column = el('div', { class: 'wt-chart__col', attrs: { 'data-seconds': String(bucket.seconds) } }, [
         el('span', { class: 'wt-chart__slot' }, [bar]),
-        el('span', { class: 'wt-chart__label', text: formatBucketLabel(bucket), attrs: { 'aria-hidden': 'true' } }),
+        el('span', { class: 'wt-chart__label', attrs: { 'aria-hidden': 'true' } }, [
+          el('span', { text: formatBucketLabel(bucket) }),
+          ...(granularity === 'day' ? [el('span', { text: formatBucketWeekday(bucket) })] : []),
+        ]),
       ]);
       column.addEventListener('pointerenter', () => show(index));
       column.addEventListener('click', () => select(index));

@@ -625,7 +625,13 @@ $narrow: 600px; // below this the table stacks and controls take the touch size
   --wt-chart-axis: 34px;
   // The plot grows with the panel: little in the lowest panel, more in a tall one.
   --wt-chart-height: clamp(64px, 14.5cqh, 150px);
-  --wt-chart-labels: 18px;
+  --wt-chart-label-line: 18px;
+  --wt-chart-labels: var(--wt-chart-label-line);
+
+  // A day's label has a second line: the weekday.
+  &[data-granularity='day'] {
+    --wt-chart-labels: calc(2 * var(--wt-chart-label-line));
+  }
 }
 
 .wt-chart__body {
@@ -748,21 +754,26 @@ $narrow: 600px; // below this the table stacks and controls take the touch size
   left: 50%;
   color: var(--wt-text-muted);
   font-size: var(--wt-text-xs);
-  line-height: var(--wt-chart-labels);
+  line-height: var(--wt-chart-label-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   white-space: nowrap;
   transform: translateX(-50%);
   pointer-events: none;
 }
 
-// The first and the last label stay inside the chart.
-.wt-chart__col:first-of-type .wt-chart__label {
+// The first and the last label stay inside the chart when they are wider than their bar.
+.wt-chart__plot--tight .wt-chart__col:first-of-type .wt-chart__label {
   left: 0;
+  align-items: start;
   transform: none;
 }
 
-.wt-chart__col:last-of-type:not(:first-of-type) .wt-chart__label {
+.wt-chart__plot--tight .wt-chart__col:last-of-type:not(:first-of-type) .wt-chart__label {
   right: 0;
   left: auto;
+  align-items: end;
   transform: none;
 }
 
